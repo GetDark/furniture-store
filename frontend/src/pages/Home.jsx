@@ -4,6 +4,21 @@ import { HelmetProvider, Helmet } from 'react-helmet-async'
 import { getProducts, getCategories } from '../api/products'
 import ProductCard from '../components/catalog/ProductCard'
 
+const CATEGORY_PHOTOS = {
+  sofas:     'photo-1555041469-a586c61ea9bc',
+  armchairs: 'photo-1567016432779-094069958ea5',
+  wardrobes: 'photo-1558618666-fcd25c85cd64',
+  kitchens:  'photo-1556909114-f6e7ad7d3136',
+  tables:    'photo-1524758631624-e2822e304c36',
+  beds:      'photo-1505693416388-ac5ce068fe85',
+  default:   'photo-1586023492125-27b2c045efd7',
+}
+
+function categoryPhotoUrl(slug) {
+  const id = CATEGORY_PHOTOS[slug] || CATEGORY_PHOTOS.default
+  return `https://images.unsplash.com/${id}?w=600&q=75`
+}
+
 export default function Home() {
   const [featured, setFeatured] = useState([])
   const [categories, setCategories] = useState([])
@@ -49,6 +64,11 @@ export default function Home() {
           <div className="categories-grid">
             {categories.map((c) => (
               <Link key={c.slug} to={`/catalog?category=${c.slug}`} className="category-card">
+                <div
+                  className="category-card__photo"
+                  style={{ backgroundImage: `url(${categoryPhotoUrl(c.slug)})` }}
+                />
+                <div className="category-card__gradient" />
                 <span className="category-card__name">{c.name}</span>
               </Link>
             ))}
@@ -86,6 +106,24 @@ export default function Home() {
                 <p>{f.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About promo */}
+      <section className="about-promo">
+        <div className="container about-promo__inner">
+          <div className="about-promo__text">
+            <h2>Собственное производство<br /><span>в сердце города</span></h2>
+            <p>Мы не посредники — у нас своя фабрика площадью 2 000 м². Контролируем каждый этап: от чертежа до установки. Именно поэтому можем предложить честные цены и срок от 14 дней.</p>
+            <Link to="/about" className="btn btn--primary">Подробнее о нас</Link>
+          </div>
+          <div className="about-promo__img">
+            <img
+              src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=700&q=80"
+              alt="Производство мебели"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>
